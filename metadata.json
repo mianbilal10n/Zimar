@@ -1,0 +1,6 @@
+{
+  "name": "Zimar",
+  "description": "Event planning, decoration, and celebration styling brand crafting refined Pakistani weddings and memorable occasions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

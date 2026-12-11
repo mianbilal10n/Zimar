@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF8F3;
+  --color-beige: #F6F4EF;
+  --color-pure-white: #FFFFFF;
+  --color-rich-black: #0A0A0A;
+  --color-antique-gold: #B8963E;
+  --color-light-gold: #D4B45C;
+  --color-soft-gray: #6B6B6B;
+  --color-hairline: #E5E2DA;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF8F3;
+    color: #0A0A0A;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.15;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Marquee animation honoring reduced motion */
+@keyframes zimar-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes zimar-marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee {
+  animation: zimar-marquee 42s linear infinite;
+}
+
+[dir="rtl"] .animate-marquee {
+  animation: zimar-marquee-rtl 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Outlined display typography for occasion marquee */
+.text-stroke-gold {
+  -webkit-text-stroke: 1px #B8963E;
+  color: transparent;
+}
+
+.text-stroke-dark {
+  -webkit-text-stroke: 1px rgba(10, 10, 10, 0.35);
+  color: transparent;
+}
